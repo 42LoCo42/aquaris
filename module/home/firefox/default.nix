@@ -667,9 +667,10 @@ in
           # unbind alt shortcuts from menu bar
           "ui.key.menuAccessKey" = 999;
 
-          # enable picture-in-picture but without toggle button
+          # enable picture-in-picture in a non-intrusive way
           "media.videocontrols.picture-in-picture.enabled" = true;
           "media.videocontrols.picture-in-picture.video-toggle.enabled" = false;
+          "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = false;
         };
 
         policies = {
