@@ -42,7 +42,6 @@ in
       }
 
       (mkIf config.programs.direnv.enable {
-        ".cache/direnv-instant" = { };
         ".local/share/direnv" = { };
       })
 

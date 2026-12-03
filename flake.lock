@@ -38,6 +38,21 @@
         "type": "github"
       }
     },
+    "multiverse": {
+      "locked": {
+        "lastModified": 1796184132,
+        "narHash": "sha256-E75NVvZdKb//gkCepoSd6ealg3CwGZAJAqZfUd9ROj4=",
+        "owner": "fzakaria",
+        "repo": "nixpkgs-multiverse",
+        "rev": "8ffc3e2ac1bdafb1cff58cf1b4a8722c76e33363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fzakaria",
+        "repo": "nixpkgs-multiverse",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1793110635,
@@ -53,11 +68,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1793195608,
-        "narHash": "sha256-lNZLwWf5tYNKjothaoFq/VZYvzaclmLafjgMdUlpJPQ=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "58deea654ec5dd0644f31c840a07c29fa0592528",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -69,14 +84,15 @@
     },
     "obscura": {
       "inputs": {
+        "multiverse": "multiverse",
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1793249055,
-        "narHash": "sha256-0A+E1Oby9wwQ74V0t01R9UNaUypOuOFwUVYagi4DgZ8=",
+        "lastModified": 1796291316,
+        "narHash": "sha256-EYn8tvTWcSpognei061XEfZLl+iV7VkskFcLQXe8H4E=",
         "owner": "42loco42",
         "repo": "obscura",
-        "rev": "2467e994d3b8cad05c65c23c3067423f9dc072b8",
+        "rev": "99a8594843b78b4a79f858b8971b8842518596d3",
         "type": "github"
       },
       "original": {
