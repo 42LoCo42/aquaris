@@ -40,22 +40,6 @@ let
 
   secretsFile = builtins.path { path = "${self.cfgDir}/sillysecrets.yaml"; };
 
-  structure =
-    if hasAttr "fromYAML" builtins then
-      pipe secretsFile [
-        readFile
-        builtins.fromYAML
-        (flip elemAt 0)
-      ]
-    else
-      pipe secretsFile [
-        (x: (pkgs.runCommandLocal "structure" {
-          nativeBuildInputs = with pkgs; [ yq ];
-        }) "yq -s '.[0]' < ${x} > $out")
-        readFile
-        fromJSON
-      ];
-
   storageRaw = pipe secretsFile [
     readFile
     (splitString "\n\n--- # Don't touch!\n\n")
@@ -101,16 +85,6 @@ in
         default = true;
       };
 
-      pub = mkOption {
-        description = ''
-          Public key of this machine.
-          If unspecified, will be read using fromYAML
-          or, as a last resort, via IFD from the structure file.
-        '';
-        type = str;
-        default = if !cfg.enable then "" else structure.machine.${aquaris.name}.":key";
-      };
-
       key = mkOption {
         description = "Path to the key for decrypting secrets.";
         type = path;
@@ -120,7 +94,7 @@ in
       directory = mkOption {
         description = ''
           Secrets output directory
-          (actual directory will be <this>.d/<sha56 of sesi.yaml>)
+          (actual directory will be <this>.d/<sha56 of sillysecrets.yaml>)
         '';
         type = path;
         default = "/run/secrets";
@@ -161,7 +135,7 @@ in
         readOnly = true;
         default = if !cfg.enable then [ ] else
         pipe storage [
-          (filterAttrs (_: x: hasAttr cfg.pub x.rcp))
+          (filterAttrs (_: x: hasAttr machineDst x.rcp))
           attrNames
           (x: pipe x [
             (filter (hasPrefix "${machineDst}/"))

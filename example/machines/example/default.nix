@@ -8,9 +8,6 @@
     # generate via dbus-uuidgen
     machine.id = "98754c9fa9a46bdbc5b69bdd67503d1f";
 
-    # generate via sesi keygen keys/<machineName>.key
-    secrets.pub = "nvebU7_nZJL-LZsV_rzNwPNpsoIKdJv_RzhZCuWtn14";
-
     persist = {
       enable = true;
 

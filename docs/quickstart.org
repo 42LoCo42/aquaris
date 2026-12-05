@@ -20,22 +20,22 @@ adapt it from [[file:../example/machines/example/default.nix][the example]].
 Generate the required ID and key:
 #+begin_src shell
   dbus-uuidgen # machine ID -> aquaris.machine.id
-  sesi keygen "keys/<machineName>.key" # prints public key -> aquaris.secrets.pub
+  sesi keygen "keys/<machineName>.key" # prints key ID -> copy for later
 #+end_src
 
 Adapt the filesystem configuration and other stuff to your requirements.
 We will generate a hardware configuration later.
 
 * Set up the secrets storage
-Secrets are stored in the =sesi.yaml= file at the toplevel of your config.
+Secrets are stored in the =sillysecrets.yaml= file at the toplevel of your config.
 
 I recommend creating separate admin, machine and user groups,
 where admins contain the machines for which they should be able to define secrets
 and machines contain their user accounts (whose groups therefore don't need a key).
-As for public keys:
-- admins could use their respective SSH keys, since sillysecrets loads them automatically:
-  =sesi public ~/.ssh/id_ed25519=
-- machines use the public keys printed by =sesi keygen= in the "[[#create-a-machine][Create a machine]]" step
+As for encryption keys:
+- an admin could use their SSH key, since sillysecrets loads those automatically:
+  =sesi keyid ~/.ssh/id_ed25519=
+- a machine uses the key ID printed by =sesi keygen= in the "[[#create-a-machine][Create a machine]]" step
 
 Don't forget to remove the example secrets from the file!
 
